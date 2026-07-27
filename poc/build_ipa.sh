@@ -41,12 +41,14 @@ echo "[i] compiling..."
 "$CLANG" \
     -target arm64-apple-ios17.0 \
     -isysroot "$SDK_PATH" \
+    -I "$ROOT" \
     -F "$SDK_PATH/System/Library/Frameworks" \
     -framework UIKit -framework Foundation \
     -weak_framework OSLog \
     -fobjc-arc \
     -O2 \
     -Wall -Wextra \
+    -Wno-deprecated-declarations \
     -o "$BUILD_DIR/$APP_NAME" \
     "${SOURCES[@]}"
 
