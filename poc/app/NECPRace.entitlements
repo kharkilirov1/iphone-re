@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!--
+      Public entitlements only. These are the only ones AltStore (free OR paid
+      developer cert) can grant. None of them touch NECP.
+    -->
+    <key>get-task-allow</key>
+    <true/>
+    <key>com.apple.developer.networking.multipath</key>
+    <true/>
+
+    <!--
+      WHAT WE WOULD NEED (cannot be granted by AltStore):
+
+      The MACF gate func_0xfffffe000ae9a804 in necp_client_action checks for one of
+      Apple's private network entitlements before allowing selector dispatch. A real
+      value would look like one of:
+          com.apple.private.network.necp.match-all
+          com.apple.private.network.necp.client-policy
+          com.apple.developer.networking.necp match-all
+      (exact string depends on the build; verify by disassembling ae9a804 in this
+      kernelcache and following the mac_proc_check / IOResource checks.)
+
+      AltStore's signing path does not and cannot inject Apple-private entitlements —
+      only a cert signed by Apple's provisioning system carries them, or a jailbreak
+      that patches AMFI can grant them at load time. See README_ALTSTORE.md.
+    -->
+</dict>
+</plist>

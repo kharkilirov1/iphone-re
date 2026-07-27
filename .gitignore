@@ -1,0 +1,53 @@
+# Heavy artifacts — do NOT push to GitHub (private report repo)
+# Keep the repo small; CI builds the IPA from poc/ sources only.
+
+# Kernelcaches and IPSW payloads (tens of MB to GB)
+kernelcache*
+*.macho
+*.im4p
+*.payload
+ipsw.zip
+ipsw.exe
+*.ipsw
+23F84__*/
+ios27_beta/
+
+# Ghidra projects (hundreds of MB)
+ghidra_proj/
+ghidra_kexts/
+
+# AltStore / installer binaries (downloadable elsewhere)
+AltServer/
+AltInstaller.zip
+AltInstaller.msi
+iCloudSetup.exe
+
+# Decompile output bulk (kept locally for reference, too heavy for repo)
+decomp_bulk/
+decomp/
+split/
+
+# Pickled DBs and large JSON (regenerable from the pipeline)
+*.pkl
+kext_stats.json
+func_names.json
+decomp_targets.json
+scan_findings.json
+bulk_log.txt
+field_log.txt
+import_log.txt
+decomp_log.txt
+*.log
+
+# Python cache
+__pycache__/
+*.pyc
+
+# ipsw tool's bundled docs — not part of our finding, don't push
+manpages/
+completions/
+
+# macOS / IDE
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,48 @@
+name: Build NECPRace IPA
+
+# Builds the NECP race-trigger iOS app into an unsigned .ipa on every push.
+# The ipa is signed at sideload time by AltStore (with your Apple ID), so the
+# runner does NOT need any Apple Developer credentials.
+#
+# Result: a downloadable NECPRace.ipa artifact you drop into AltStore.
+
+on:
+  push:
+    paths:
+      - 'poc/**'
+      - '.github/workflows/build.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Xcode / SDK
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          xcrun --sdk iphoneos --show-sdk-path
+
+      - name: Build unsigned IPA
+        working-directory: poc
+        run: |
+          chmod +x build_ipa.sh
+          ./build_ipa.sh
+
+      - name: Verify artifact
+        run: |
+          ls -la poc/dist/NECPRace.ipa
+          unzip -l poc/dist/NECPRace.ipa | head
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NECPRace-ipa
+          path: poc/dist/NECPRace.ipa
+          if-no-files-found: error
+          retention-days: 14

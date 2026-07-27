@@ -1,0 +1,100 @@
+2026-07-25 21:32:08 INFO  (LoggingInitialization) Using log config file: jar:file:/C:/Users/Kharki/Desktop/sequoia_re/ghidra_install/ghidra_12.1.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-07-25 21:32:08 INFO  (LoggingInitialization) Using log file: C:\Users\Kharki\Desktop\iphone_re\kext_import_log.txt  
+2026-07-25 21:32:08 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-07-25 21:32:08 INFO  (Preferences) Loading user preferences: C:\Users\Kharki\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\preferences  
+2026-07-25 21:32:08 INFO  (Preferences) Loading previous preferences: C:\Users\Kharki\AppData\Roaming\ghidra\ghidra_12.0.1_PUBLIC\preferences  
+2026-07-25 21:32:08 INFO  (ClassSearcher) Searching for classes...  
+2026-07-25 21:32:10 INFO  (ClassSearcher) Class search complete (1808 ms)  
+2026-07-25 21:32:10 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-07-25 21:32:10 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-07-25 21:32:10 INFO  (SecureRandomFactory) Random Number Generator initialization complete: SHA1PRNG  
+2026-07-25 21:32:10 INFO  (DefaultTrustManagerFactory) Trust manager disabled, cacerts have not been set  
+2026-07-25 21:32:11 INFO  (AnalyzeHeadless) Headless startup complete (5642 ms)  
+2026-07-25 21:32:11 INFO  (ClassSearcher) Class searcher loaded 59 extension points (20 false positives)  
+2026-07-25 21:32:12 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    C:\Users\Kharki\Desktop\sequoia_re\ghidra_install\ghidra_12.1.2_PUBLIC\Ghidra\Features\DecompilerDependent\ghidra_scripts
+    C:\Users\Kharki\Desktop\sequoia_re\ghidra_install\ghidra_12.1.2_PUBLIC\Ghidra\Features\GnuDemangler\ghidra_scripts
+    C:\Users\Kharki\Desktop\sequoia_re\ghidra_install\ghidra_12.1.2_PUBLIC\Ghidra\Processors\JVM\ghidra_scripts
+    C:\Users\Kharki\Desktop\sequoia_re\ghidra_install\ghidra_12.1.2_PUBLIC\Ghidra\Features\MicrosoftCodeAnalyzer\ghidra_scripts
+    C:\Users\Kharki\Desktop\sequoia_re\ghidra_install\ghidra_12.1.2_PUBLIC\Ghidra\Features\BytePatterns\ghidra_scripts
+    C:\Users\Kharki\Desktop\sequoia_re\ghidra_install\ghidra_12.1.2_PUBLIC\Ghidra\Features\PDB\ghidra_scripts
+    C:\Users\Kharki\Desktop\sequoia_re\ghidra_install\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger-rmi-trace\ghidra_scripts
+    C:\Users\Kharki\Desktop\sequoia_re\ghidra_install\ghidra_12.1.2_PUBLIC\Ghidra\Features\WildcardAssembler\ghidra_scripts
+    C:\Users\Kharki\Desktop\sequoia_re\ghidra_install\ghidra_12.1.2_PUBLIC\Ghidra\Features\FileFormats\ghidra_scripts
+    C:\Users\Kharki\Desktop\sequoia_re\ghidra_install\ghidra_12.1.2_PUBLIC\Ghidra\Processors\Atmel\ghidra_scripts
+    C:\Users\Kharki\Desktop\sequoia_re\ghidra_install\ghidra_12.1.2_PUBLIC\Ghidra\Features\VersionTracking\ghidra_scripts
+    C:\Users\Kharki\Desktop\sequoia_re\ghidra_install\ghidra_12.1.2_PUBLIC\Ghidra\Features\PyGhidra\ghidra_scripts
+    C:\Users\Kharki\Desktop\sequoia_re\ghidra_install\ghidra_12.1.2_PUBLIC\Ghidra\Features\FunctionID\ghidra_scripts
+    C:\Users\Kharki\Desktop\sequoia_re\ghidra_install\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger\ghidra_scripts
+    C:\Users\Kharki\Desktop\sequoia_re\ghidra_install\ghidra_12.1.2_PUBLIC\Ghidra\Features\Base\ghidra_scripts
+    C:\Users\Kharki\Desktop\sequoia_re\ghidra_install\ghidra_12.1.2_PUBLIC\Ghidra\Processors\DATA\ghidra_scripts
+    C:\Users\Kharki\Desktop\sequoia_re\ghidra_install\ghidra_12.1.2_PUBLIC\Ghidra\Features\SwiftDemangler\ghidra_scripts
+    C:\Users\Kharki\Desktop\sequoia_re\ghidra_install\ghidra_12.1.2_PUBLIC\Ghidra\Features\BSim\ghidra_scripts
+    C:\Users\Kharki\Desktop\sequoia_re\ghidra_install\ghidra_12.1.2_PUBLIC\Ghidra\Features\Decompiler\ghidra_scripts
+    C:\Users\Kharki\Desktop\sequoia_re\ghidra_install\ghidra_12.1.2_PUBLIC\Ghidra\Features\SystemEmulation\ghidra_scripts
+    C:\Users\Kharki\ghidra_scripts
+    C:\Users\Kharki\Desktop\sequoia_re\ghidra_install\ghidra_12.1.2_PUBLIC\Ghidra\Processors\8051\ghidra_scripts
+    C:\Users\Kharki\Desktop\sequoia_re\ghidra_install\ghidra_12.1.2_PUBLIC\Ghidra\Processors\PIC\ghidra_scripts  
+2026-07-25 21:32:12 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-07-25 21:32:12 INFO  (HeadlessAnalyzer) Creating project: C:\Users\Kharki\Desktop\iphone_re\ghidra_kexts\Kexts  
+2026-07-25 21:32:12 INFO  (DefaultProject) Creating project: C:\Users\Kharki\Desktop\iphone_re\ghidra_kexts\Kexts  
+2026-07-25 21:32:12 INFO  (HeadlessAnalyzer) REPORT: Processing input files:   
+2026-07-25 21:32:12 INFO  (HeadlessAnalyzer)      project: C:\Users\Kharki\Desktop\iphone_re\ghidra_kexts\Kexts  
+2026-07-25 21:32:12 INFO  (HeadlessAnalyzer) IMPORTING: file:///C:/Users/Kharki/Desktop/iphone_re/split/com.apple.driver.AppleAVE2.macho  
+2026-07-25 21:32:16 INFO  (ProgramLoader) Using Loader: Mac OS X Mach-O  
+2026-07-25 21:32:16 INFO  (ProgramLoader) Using Language/Compiler: AARCH64:LE:64:AppleSilicon:default  
+2026-07-25 21:32:16 INFO  (ProgramLoader) Using Library Search Path: [., C:\WINDOWS\SysWOW64, C:\Users\Kharki\Desktop\sequoia_re\jdk_install\jdk-21.0.11+10\bin, C:\WINDOWS\Sun\Java\bin, C:\WINDOWS\system32, C:\WINDOWS, C:\Users\Kharki\AppData\Roaming\kimi-desktop\daimon-bundle\runtime\git\mingw64\bin, C:\Users\Kharki\AppData\Roaming\kimi-desktop\daimon-bundle\runtime\git\usr\bin, C:\Users\Kharki\bin, C:\Users\Kharki\AppData\Roaming\kimi-desktop\daimon-share\daimon\runtime\python\.venv\Scripts, C:\Users\Kharki\AppData\Roaming\kimi-desktop\daimon-share\daimon\command-process-owner\bin, C:\Users\Kharki\AppData\Local\Programs\kimi-desktop\resources\resources\runtime, C:\Users\Kharki\AppData\Roaming\kimi-desktop\daimon-bundle\runtime\uv, C:\Users\Kharki\AppData\Roaming\kimi-desktop\daimon-bundle\runtime\git\cmd, C:\Users\Kharki\AppData\Roaming\kimi-desktop\daimon-share\daimon\npm-global, C:\Users\Kharki\.kimi-work\bin, C:\WINDOWS\System32]  
+2026-07-25 21:32:17 INFO  (ProgramLoader) Additional info:
+Loading file:///C:/Users/Kharki/Desktop/iphone_re/split/com.apple.driver.AppleAVE2.macho?MD5=83e55c8f2848f46cf4e63d7c3127ad18...
+FunctionStartsCommand> Failed to markup: LC_FUNCTION_STARTS - com.apple.driver.AppleAVE2.macho
+------------------------------------------------
+
+  
+2026-07-25 21:32:17 INFO  (HeadlessAnalyzer) IMPORTING: Loaded 0 additional files  
+2026-07-25 21:32:18 INFO  (HeadlessAnalyzer) ANALYZING all memory and code: file:///C:/Users/Kharki/Desktop/iphone_re/split/com.apple.driver.AppleAVE2.macho  
+2026-07-25 21:32:35 DEBUG (CreateThunkFunctionCmd) Created new external location for address fffffe000ad1570c: <EXTERNAL>::EXT_FUN_fffffe000ad1570c  
+2026-07-25 21:33:04 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @fffffe0008647c38 for: d29-fffffe0008647c38  
+2026-07-25 21:33:15 DEBUG (CreateThunkFunctionCmd) Created new external location for address fffffe000ad12c90: <EXTERNAL>::EXT_FUN_fffffe000ad12c90  
+2026-07-25 21:33:15 DEBUG (CreateThunkFunctionCmd) Created new external location for address fffffe000ae222e8: <EXTERNAL>::EXT_FUN_fffffe000ae222e8  
+2026-07-25 21:33:15 DEBUG (CreateThunkFunctionCmd) Created new external location for address fffffe000ada88f8: <EXTERNAL>::EXT_FUN_fffffe000ada88f8  
+2026-07-25 21:33:16 DEBUG (FidAnalyzer) No FID Libraries apply for language AARCH64:LE:64:AppleSilicon  
+2026-07-25 21:33:16 INFO  (PackedDatabaseCache) Packed database cache: C:\Users\Kharki\AppData\Local\ghidra\packed-db-cache  
+2026-07-25 21:33:16 DEBUG (PackedDatabaseCache) Using cached packed database: C:\Users\Kharki\Desktop\sequoia_re\ghidra_install\ghidra_12.1.2_PUBLIC\Ghidra\Features\Base\data\typeinfo\mac_10.9\mac_osx.gdt  
+2026-07-25 21:33:16 INFO  (ApplyDataArchiveAnalyzer) Applied data type archive: mac_osx  
+2026-07-25 21:33:43 ERROR (VarnodeContext) VarnodeContext: out of address spaces at @fffffe0008647d30 for: x12-fffffe0008647d30  
+2026-07-25 21:33:51 INFO  (AutoAnalysisManager) -----------------------------------------------------
+    AARCH64 ELF PLT Thunks                     0.000 secs
+    ASCII Strings                              1.320 secs
+    Apply Data Archives                        0.568 secs
+    Basic Constant Reference Analyzer         28.997 secs
+    Call-Fixup Installer                       0.092 secs
+    Create Address Tables                      0.672 secs
+    Create Function                            1.998 secs
+    Data Reference                             0.833 secs
+    Decompiler Switch Analysis                 3.723 secs
+    Demangler GNU                              0.120 secs
+    Disassemble                               16.505 secs
+    Disassemble Entry Points                   0.003 secs
+    Embedded Media                             0.138 secs
+    External Entry References                  0.000 secs
+    Function ID                                0.315 secs
+    Function Start Search                      0.181 secs
+    Function Start Search After Code           0.140 secs
+    Function Start Search After Data           0.150 secs
+    Function Start Search delayed - One Time   0.520 secs
+    Mach-O Function Starts                     0.191 secs
+    Non-Returning Functions - Discovered       1.928 secs
+    Non-Returning Functions - Known            0.018 secs
+    Reference                                  1.557 secs
+    Shared Return Calls                        1.061 secs
+    Stack                                     31.755 secs
+    Subroutine References                      0.550 secs
+    Subroutine References - One Time           0.003 secs
+-----------------------------------------------------
+     Total Time   93 secs
+-----------------------------------------------------
+  
+2026-07-25 21:33:51 INFO  (HeadlessAnalyzer) REPORT: Analysis succeeded for file: file:///C:/Users/Kharki/Desktop/iphone_re/split/com.apple.driver.AppleAVE2.macho  
+2026-07-25 21:33:51 INFO  (LocalFileSystem) /com.apple.driver.AppleAVE2.macho: file created (Kharki)  
+2026-07-25 21:33:52 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for: /com.apple.driver.AppleAVE2.macho (Kexts:/com.apple.driver.AppleAVE2.macho)  
+2026-07-25 21:33:52 INFO  (HeadlessAnalyzer) REPORT: Import succeeded  

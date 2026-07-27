@@ -1,0 +1,2 @@
+0xfffffe0008576c2c	com.apple.driver.AppleAVE2	AVE_Session_SetInfoCount
+0xfffffe000857c7b8	com.apple.driver.AppleAVE2	AVE_Session_ConsumeInfo
