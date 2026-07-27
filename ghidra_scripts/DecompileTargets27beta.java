@@ -11,13 +11,14 @@ import java.util.*;
 
 public class DecompileTargets27beta extends GhidraScript {
     // name -> address (from find_necp_27beta.py, iOS 27.0 beta 4 / 24A5390f)
+    // 16 hex digits after 0x (Ghidra address parser requires canonical length).
     static final String[][] TARGETS = {
-        {"necp_client_get_flow_statistics",      "fffffffff00ae906f8"},
-        {"necp_client_remove_flow",              "fffffffff00ae8c94c"},
-        {"necp_client_action",                   "fffffffff00ae891b0"},
-        {"necp_destroy_client_flow_registration","fffffffff00ae88ce4"},
-        {"necp_client_copy_flow_stats",          "fffffffff00ae90c04"},
-        {"necp_open",                            "fffffffff00ae876a4"},
+        {"necp_client_get_flow_statistics",      "fffffff00ae906f8"},
+        {"necp_client_remove_flow",              "fffffff00ae8c94c"},
+        {"necp_client_action",                   "fffffff00ae891b0"},
+        {"necp_destroy_client_flow_registration","fffffff00ae88ce4"},
+        {"necp_client_copy_flow_stats",          "fffffff00ae90c04"},
+        {"necp_open",                            "fffffff00ae876a4"},
     };
     static final String OUTDIR = "C:\\Users\\Kharki\\Desktop\\iphone_re\\decomp_27beta";
 
