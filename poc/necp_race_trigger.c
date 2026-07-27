@@ -78,6 +78,13 @@ volatile int g_race_done               = 0;
 volatile int g_gate_errno = 0;
 volatile const char *g_gate_stage = "(not reached)";
 
+/* First-errno diagnostics: capture the errno of the very first 'other' result
+ * so the UI shows what error GET_FLOW_STATISTICS returns in the loop. Without
+ * this, 15M 'other' counts are opaque. */
+volatile int g_first_other_errno = 0;
+volatile unsigned long g_other_errno_counts[16] = {0};  /* histogram by errno */
+#define OTHER_ERRNO_MAX 16  /* track up to errno 15 in a small histogram */
+
 static int g_fd = -1;
 static uuid_t g_client_id;          /* set by ACTION_ADD */
 static volatile int g_stop = 0;
@@ -229,6 +236,9 @@ static void *reader(void *arg)
             return NULL;
         } else {
             __sync_fetch_and_add(&g_read_other, 1);
+            int e = errno;
+            if (!g_first_other_errno) g_first_other_errno = e;
+            if (e < OTHER_ERRNO_MAX) __sync_fetch_and_add(&g_other_errno_counts[e], 1);
         }
     }
     return NULL;

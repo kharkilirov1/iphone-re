@@ -31,6 +31,8 @@ extern volatile unsigned long g_read_other;
 extern volatile unsigned long g_anomaly;
 extern volatile int g_gate_errno;
 extern volatile const char *g_gate_stage;
+extern volatile int g_first_other_errno;
+extern volatile unsigned long g_other_errno_counts[];
 
 - (void)loadView {
     self.tv = [[UITextView alloc] init];
@@ -77,20 +79,43 @@ extern volatile const char *g_gate_stage;
                 } else {
                     gate = @"";
                 }
+                /* errno histogram for the 'other' bucket — reveals which error
+                 * GET_FLOW_STATISTICS returned in the loop. */
+                NSMutableString *hist = [NSMutableString stringWithString:
+                    @"\n=== 'other' errno histogram ==="];
+                int firste = g_first_other_errno;
+                [hist appendFormat:@"\n  first other errno : %d (%s)",
+                    firste,
+                    firste == 2 ? "ENOENT" :
+                    firste == 3 ? "ESRCH" :
+                    firste == 9 ? "EBADF" :
+                    firste == 12 ? "ENOMEM" :
+                    firste == 13 ? "EACCES" :
+                    firste == 14 ? "EFAULT" :
+                    firste == 16 ? "EBUSY" :
+                    firste == 25 ? "ENOTTY" :
+                    firste == 78 ? "EDOTDOT / ENOMEM (XNU)" :
+                    firste == 0 ? "(unset)" : "?"];
+                for (int e = 1; e < 16; e++) {
+                    unsigned long c = g_other_errno_counts[e];
+                    if (c) [hist appendFormat:@"\n  errno %2d : %lu", e, c];
+                }
                 [self append:[NSString stringWithFormat:
                     @"\n=== RACE COMPLETE ===\n"
                      "  attempts : %lu\n"
                      "  success  : %lu   (each is an anomaly for KASAN follow-up)\n"
                      "  EINVAL   : %lu   (benign race miss)\n"
                      "  other    : %lu\n"
-                     "  flagged  : %lu\n%@",
-                    g_read_attempts, g_read_success, g_read_einval, g_read_other, g_anomaly, gate]];
+                     "  flagged  : %lu\n%@%@",
+                    g_read_attempts, g_read_success, g_read_einval, g_read_other, g_anomaly, gate, hist]];
             } else {
                 NSString *gateNow = g_gate_errno ?
                     [NSString stringWithFormat:@" [GATE %d @%s]", g_gate_errno, g_gate_stage] : @"";
+                NSString *otherNow = g_first_other_errno ?
+                    [NSString stringWithFormat:@" other_errno=%d", g_first_other_errno] : @"";
                 [self append:[NSString stringWithFormat:
-                    @"attempts=%lu ok=%lu einval=%lu other=%lu flagged=%lu%@\n",
-                    g_read_attempts, g_read_success, g_read_einval, g_read_other, g_anomaly, gateNow]];
+                    @"attempts=%lu ok=%lu einval=%lu other=%lu flagged=%lu%@%@\n",
+                    g_read_attempts, g_read_success, g_read_einval, g_read_other, g_anomaly, otherNow, gateNow]];
             }
         }];
     });
