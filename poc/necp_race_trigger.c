@@ -69,16 +69,13 @@
 #define FLOW_STATS_SIZE 0x1ac                           /* copyout size in get_flow_stats */
 
 /*
- * Stats request buffer for GET_FLOW_STATISTICS. From the 26.5.2 decompilation
- * (necp_client_get_flow_statistics.c:154), the handler checks
- *   uStack_8c._4_1_ == 0x06   (else returns EOPNOTSUPP = 45)
- * The buffer is copyin'd (0x1ac bytes) into the stack frame starting at uStack_230.
- * uStack_8c is at stack offset 0x8c; ._4_1_ is byte +4 => stack offset 0x90.
- * => the checked byte is at buffer offset 0x230 - 0x90 = 0x1a0 (416).
- * Set stats_req[0x1a0] = 0x06. We also set [1]=0x06 defensively in case the
- * layout differs between 26.5.2 and 27 beta.
+ * Stats request buffer for GET_FLOW_STATISTICS. The EOPNOTSUPP (errno 45) check
+ * was located by disassembling the 27 beta handler: the checked byte is loaded
+ * by  LDRB Wn,[SP,#0x1b8]  and compared to 6. The buffer is copyin'd to
+ * [SP,#0x230]. So the byte lives at buffer offset 0x230 - 0x1b8 = 0x78 (120).
+ * => stats_req[0x78] = 0x06.
  */
-#define STATS_REQ_MAGIC_OFF     0x1a0
+#define STATS_REQ_MAGIC_OFF     0x78
 #define STATS_REQ_MAGIC_BYTE    0x06
 
 /* Public counters. */
@@ -230,8 +227,7 @@ static void *reader(void *arg)
     uint8_t stats_req[FLOW_STATS_SIZE];
     uint8_t stats_out[FLOW_STATS_SIZE];
     memset(stats_req, 0, sizeof(stats_req));
-    stats_req[STATS_REQ_MAGIC_OFF] = STATS_REQ_MAGIC_BYTE;   /* 0x06 @ 0x1a0 */
-    stats_req[1] = STATS_REQ_MAGIC_BYTE;                     /* defensive */
+    stats_req[STATS_REQ_MAGIC_OFF] = STATS_REQ_MAGIC_BYTE;   /* 0x06 @ 0x78 */
     memset(stats_out, 0, sizeof(stats_out));
 
     while (!g_stop) {
